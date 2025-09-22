@@ -1,0 +1,29 @@
+data:
+  # Set these to your Kaggle NYU-Depth-V2 paths
+  train_dir: "nyu_depth_v2/train"  # has many scene subfolders with N.jpg + N.png
+  test_dir:  "nyu_depth_v2/test"   # flat folder with *_colors.png + *_depth.png
+  height: 240
+  width: 320
+  max_depth: 4.0
+  val_ratio: 0.02   # 2% of train held out for validation
+  seed: 42
+
+model:
+  features_num: 5
+  subnet_act: "linear"  # depth branch outputs are linear
+  arach_act: null       # final sum is linear (no activation)
+
+train:
+  batch: 2
+  epochs: 20
+  lr: 1.0e-4
+  loss: "mse"           # "mse" or "mae"
+
+eval:
+  batch: 2
+  n_qualitative: 20
+
+logging:
+  base_out_dir: "./runs"               # parent folder for all experiments
+  experiment_name: "ArachNet_01_WoA"   # human-friendly experiment name
+  run_id: "Run_02"
